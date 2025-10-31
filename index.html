@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erzulika-Arts</title>
+<style>
+  body {
+    background: radial-gradient(circle at top, #0b0b20, #000);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  h1 {
+    font-size: 2.5em;
+    background: linear-gradient(45deg, #ff6ec7, #6ea0ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 800px;
+    width: 100%;
+  }
+  .card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.4);
+  }
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  .card h2 {
+    margin: 15px 0 10px;
+    font-size: 1.3em;
+    background: linear-gradient(45deg, #6ea0ff, #ff6ec7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .card p {
+    font-size: 0.9em;
+    color: #ccc;
+    margin-bottom: 10px;
+  }
+  .price {
+    font-size: 1em;
+    color: #fff;
+    font-weight: bold;
+  }
+  .btn {
+    display: inline-block;
+    margin: 10px 0 20px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #6ea0ff, #ff6ec7);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+  }
+  .btn:hover {
+    background: linear-gradient(45deg, #ff6ec7, #6ea0ff);
+    transform: scale(1.05);
+  }
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.9em;
+  }
+  footer a {
+    color: #ff9be7;
+    text-decoration: none;
+    background: linear-gradient(45deg, #6ea0ff, #ff6ec7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <h1>Erzulika-Arts</h1>
+  <div class="grid">
+    <div class="card">
+      <img src="https://erzulika-arts.ru/previws/Pet_Portraits_29717123pr.jpg" alt="Dream Cat">
+      <h2>Dream Cat</h2>
+      <p>Мягкий свет и магия взгляда.</p>
+      <div class="price">1 ₽</div>
+      <a href="#" class="btn" onclick="buy('buy1')">Купить</a>
+    </div>
+    <div class="card">
+      <img src="https://erzulika-arts.ru/previws/Pet_Portraits-2b29b6b0d677pr.jpg" alt="Night Bloom">
+      <h2>Night Bloom</h2>
+      <p>Цветочная тень и блеск лунных глаз.</p>
+      <div class="price">1 ₽</div>
+      <a href="#" class="btn" onclick="buy('buy2')">Купить</a>
+    </div>
+    <div class="card">
+      <img src="https://erzulika-arts.ru/previws/Pet_Portraits-3bbf77b609depr.jpg" alt="Twilight Spirit">
+      <h2>Twilight Spirit</h2>
+      <p>Душа сумерек в каждом штрихе.</p>
+      <div class="price">1 ₽</div>
+      <a href="#" class="btn" onclick="buy('buy3')">Купить</a>
+    </div>
+    <div class="card">
+      <img src="https://erzulika-arts.ru/previws/Pet_Portraits-dfd404e6765fpr.jpg" alt="Autumn Muse">
+      <h2>Autumn Muse</h2>
+      <p>Теплое золото листьев и мягкий свет вдохновения.</p>
+      <div class="price">1 ₽</div>
+      <a href="#" class="btn" onclick="buy('buy4')">Купить</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>🌸 <a href="https://erzulika-arts.ru/" target="_blank">Erzulika-Arts.ru</a></p>
+  </footer>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function buy(item) {
+      tg.sendData(item);
+    }
+  </script>
+</body>
+</html>
